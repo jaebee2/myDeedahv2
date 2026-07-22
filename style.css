@@ -1023,3 +1023,116 @@ body {
     color: white;
     z-index: 10000000000000000;
 }
+#countdownScreen{
+    position:fixed;
+    inset:0;
+    background:#090909;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    z-index:999999;
+}
+
+.countdown-card{
+
+    width:90%;
+    max-width:800px;
+
+    background:#111;
+
+    border-radius:20px;
+
+    padding:50px;
+
+    text-align:center;
+
+    color:white;
+
+    border:2px solid gold;
+
+    box-shadow:0 0 60px rgba(255,215,0,.25);
+
+}
+
+.countdown-card h1{
+
+    color:gold;
+
+    font-size:48px;
+
+}
+
+.countdown-card h2{
+
+    margin:25px 0;
+
+    color:#fff;
+
+}
+
+#countdown{
+
+    display:flex;
+
+    justify-content:center;
+
+    gap:20px;
+
+    flex-wrap:wrap;
+
+    margin-top:35px;
+
+}
+
+#countdown .box{
+
+    width:120px;
+
+    height:120px;
+
+    border-radius:20px;
+
+    background:#1f1f1f;
+
+    display:flex;
+
+    flex-direction:column;
+
+    justify-content:center;
+
+    align-items:center;
+
+}
+
+#countdown span{
+
+    font-size:42px;
+
+    color:gold;
+
+    font-weight:bold;
+
+}
+
+#countdown small{
+
+    margin-top:8px;
+
+    font-size:18px;
+
+    color:#ccc;
+
+}
+
+.footer{
+
+    margin-top:35px;
+
+    color:#ddd;
+
+}
+#countdownScreen{
+
+    transition:opacity 1s ease;
+
+}
