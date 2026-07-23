@@ -35,6 +35,7 @@ body {
     overflow: hidden;
     z-index: 1;
 }
+
 .flag__birthday{
     display: flex;
     justify-content: space-between;
@@ -921,6 +922,7 @@ body {
 .boxMail .boxMail-container:hover .card2-content{
     transform: translate(20px, 20px);
     box-shadow: -1px -1px 5px rgb(0, 0, 0, 0.4);
+    overflow: scroll;
 }
 .boxMail .boxMail-container .card2 h3{
     font-family: 'Dancing Script', cursive;
