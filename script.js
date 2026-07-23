@@ -9,6 +9,10 @@
 
 const countdownScreen = document.getElementById("countdownScreen");
 const birthdayPage = document.getElementById("birthdayPage");
+const introContainer = document.getElementById("introVideoContainer");
+const introVideo = document.getElementById("introVideo");
+
+const birthdaySound = new Audio("assets/audio/happy-birthday.mp3");
 
 function updateCountdown() {
 
@@ -16,15 +20,52 @@ function updateCountdown() {
 
     const difference = unlockDate - now;
 
-    if (difference <= 0) {
+   if (difference <= 0) {
 
-        countdownScreen.style.display = "none";
-        birthdayPage.style.display = "block";
+    clearInterval(timer);
 
-        clearInterval(timer);
+    startBirthdaySequence();
 
-        return;
+    return;
+
+}
+async function startBirthdaySequence() {
+
+    // Hide countdown
+    countdownScreen.style.display = "none";
+
+    // Show black screen with video
+    introContainer.style.display = "flex";
+
+    // Play Happy Birthday sound
+    try{
+        await birthdaySound.play();
+    }catch(e){
+        console.log(e);
     }
+
+    // Wait until the sound finishes
+    birthdaySound.onended = function(){
+
+        // Start the intro video
+        introVideo.play();
+
+    };
+
+}
+introVideo.onended = async function(){
+
+    introContainer.style.display = "none";
+
+    birthdayPage.style.display = "block";
+
+    try{
+
+        await music.play();
+
+    }catch(e){}
+
+};
 
     const days = Math.floor(difference / (1000 * 60 * 60 * 24));
 
